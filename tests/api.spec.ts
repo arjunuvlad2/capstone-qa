@@ -10,7 +10,7 @@ test("@smoke the API is up (health ping returns 201)", async ({ request }) => {
   const api = new BookingClient(request);
   const res = await api.ping();
   // Restful-Booker's /ping returns 201 — a documented quirk we met in Session 4.
-  expect(res.status()).toBe(201);
+  expect(res.status()).toBe(999);
 });
 
 test("create → read → delete a booking round-trips", async ({ request }) => {
