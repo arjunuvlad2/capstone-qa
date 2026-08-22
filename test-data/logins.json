@@ -1,0 +1,5 @@
+[
+  { "user": "standard_user", "password": "secret_sauce", "outcome": "success", "contains": "" },
+  { "user": "locked_out_user", "password": "secret_sauce", "outcome": "error", "contains": "locked out" },
+  { "user": "standard_user", "password": "wrong_password", "outcome": "error", "contains": "do not match" }
+]

@@ -1,0 +1,35 @@
+# CAPSTONE — the QUALITY GATE (fast, required on pull requests)
+# Runs ONLY the @smoke subset on every pull request — a few seconds. Make this check
+# "Required" under Settings → Branches → Branch protection, and a red gate blocks merge.
+name: PR gate — smoke
+
+on:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run smoke gate
+        run: npx playwright test --grep "@smoke"
+
+      - name: Upload report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: playwright-report/
+          retention-days: 7

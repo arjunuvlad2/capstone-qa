@@ -1,0 +1,23 @@
+{
+  "name": "capstone-ai-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capstone reference framework — AI-assisted test automation (UI + API + data-driven + self-healing + CI gate)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test --grep-invert \"@lab\"",
+    "test:smoke": "playwright test --grep \"@smoke\"",
+    "test:ui": "playwright test tests/ui.spec.ts",
+    "test:api": "playwright test tests/api.spec.ts",
+    "test:data": "playwright test tests/data-driven.spec.ts",
+    "lab:heal": "playwright test tests/resilient.spec.ts --grep \"@lab\"",
+    "headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://www.saucedemo.com"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0"
+  }
+}

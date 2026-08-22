@@ -1,0 +1,36 @@
+# CAPSTONE — Continuous Integration (the full suite)
+# Runs the whole suite (minus @lab teaching tests) in the cloud on every push and PR,
+# and uploads the HTML report. Its fast partner is pr-gate.yml (@smoke only).
+name: CI — full suite
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run tests
+        run: npx playwright test --grep-invert "@lab"
+
+      - name: Upload report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
